@@ -147,3 +147,15 @@ function apply(){
 }
 apply();new MutationObserver(()=>setTimeout(apply,0)).observe(document.documentElement,{attributeFilter:['lang']});
 })();
+
+(()=>{
+// phones: keep the menu visible on every page and make controls easy to tap
+const s=document.createElement('style');s.textContent=`@media(max-width:700px){
+:has(>.nav){flex-wrap:wrap!important;height:auto!important;row-gap:6px}
+.nav{display:flex!important;order:3;width:100%!important;justify-content:space-between;gap:0!important;margin:0!important;padding:0!important;overflow:visible!important;position:static!important}
+.nav a{display:block!important;white-space:nowrap;font-size:13px!important;padding:10px 6px!important;margin:0!important}
+input,select,textarea{font-size:16px!important}
+.pg button,.writing-area button,.btn{min-height:44px}
+.pg{margin-top:12px}
+}`;document.head.append(s);
+})();
